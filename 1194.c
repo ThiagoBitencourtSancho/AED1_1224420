@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1194
+Data        : 07/12/2026
+Objetivo    : Montar árvore e exibir pós-fixo
+Dificuldade : Dividir subárvores usando ponteiro
+Uso de IA   : Revisão de passagem por referência
+-------------------------------------------------------------------------- */
 #include<stdio.h>
 #include<stdlib.h>
 
