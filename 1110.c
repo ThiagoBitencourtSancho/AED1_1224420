@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1110
+Data        : 07/12/2026
+Objetivo    : Simular descarte de cartas
+Dificuldade : Manipular ponteiros duplos na fila
+Uso de IA   : Ajuste na formatação da saída
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
