@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1191
+Data        : 07/12/2026
+Objetivo    : Reconstruir árvore e imprimir pós-fixo
+Dificuldade : Controlar índices na reconstrução recursiva
+Uso de IA   : Revisão da lógica de recursão
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
