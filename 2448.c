@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/2448
+Data        : 07/12/2026
+Objetivo    : Calcular tempo total do carteiro
+Dificuldade : Ajustar limites da busca binária
+Uso de IA   : Revisão da otimização de busca
+-------------------------------------------------------------------------- */
 #include<stdio.h>
 
 int BuscaBinaria(int x , int n , int v[]){
