@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1076
+Data        : 07/12/2026
+Objetivo    : Contar movimentos para desenhar labirinto
+Dificuldade : Contar passos na recursão DFS
+Uso de IA   : Dúvidas sobre matriz de adjacência
+-------------------------------------------------------------------------- */
 #include<stdio.h>
 
 int dfs(int adj[100][100] , int visitados[] , int atual, int vertices ){
