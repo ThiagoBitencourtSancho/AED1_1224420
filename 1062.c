@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1062
+Data        : 07/12/2026
+Objetivo    : Simular reorganização de vagões
+Dificuldade : Controlar transição entre duas pilhas
+Uso de IA   : Revisão de ponteiros e memória
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
