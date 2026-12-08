@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1195
+Data        : 07/12/2026
+Objetivo    : Montar ABB e exibir percursos
+Dificuldade : Controlar espaços na impressão recursiva
+Uso de IA   : Revisão da liberação de memória
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
