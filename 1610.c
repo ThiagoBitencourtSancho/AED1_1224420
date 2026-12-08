@@ -1,3 +1,13 @@
+/* --------------------------------------------------------------------------
+Disciplina  : Algortimo e Estrutura de Dados 2026S1
+Nome        : Thiago Bitencourt Sancho
+Linguagem   : C
+Problema    : https://judge.beecrowd.com/pt/problems/view/1610
+Data        : 07/12/2026
+Objetivo    : Detectar ciclos em grafo direcionado
+Dificuldade : Controlar três estados na DFS
+Uso de IA   : Revisão da lista de adjacência
+-------------------------------------------------------------------------- */
 #include <stdio.h>
 #include <stdlib.h>
 
