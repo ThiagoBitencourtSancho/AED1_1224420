@@ -1,95 +1,75 @@
 /* --------------------------------------------------------------------------
 Disciplina  : Algortimo e Estrutura de Dados 2026S1
-Nome        : THIAGO BITENCOURT SANCHO
+Nome        : Thiago Bitencourt Sancho
 Linguagem   : C
-Problema    : https://judge.beecrowd.com/pt/problems/view/1110
-Data        : 30/08/2026
-Objetivo    : Jogando Cartas Fora
-Dificuldade : Implementar uso de filas
-Uso de IA   : Me ajudou a entender Filas
+Problema    : https://judge.beecrowd.com/pt/problems/view/1068
+Data        : 07/12/2026
+Objetivo    : Verificar balanço de parênteses
+Dificuldade : Tratar fechamento com pilha vazia
+Uso de IA   : código com pilha
 -------------------------------------------------------------------------- */
 
-#include<stdio.h>
-#include<stdlib.h>
+#include <stdio.h>
+#include <stdlib.h>
 
+typedef struct cel {
+    char caractere;
+    struct cel *prox;
+} cel;
 
-typedef struct Carta{
-	int numero;
-	struct Carta *proximo;
-} Carta;
-
-void inserir(int x , Carta **es , Carta **et){
-	
-	Carta *novo;
-	novo = (Carta *) malloc(sizeof(Carta));
-	novo->numero = x;
-	novo->proximo = NULL;
-	
-	if(*et==NULL) *et = *es = novo;
-	else{
-		(*et)->proximo = novo;
-		*et = novo;
-	}
-	
+void empilhar(char c, cel *pilha) {
+    cel *nova = (cel *) malloc(sizeof(cel));
+    if (nova == NULL) exit(1);
+    nova->caractere = c;
+    nova->prox = pilha->prox;
+    pilha->prox = nova;
 }
 
-
-int remover(Carta **es , Carta **et){
-	Carta *p;
-	int x;
-	
-	p = *es;          
-    x = p->numero;     
-    *es = p->proximo;    
-    free (p);         
-    
-    if (*es == NULL) {
-        *et = NULL;   
+int desempilhar(cel *pilha) {
+    if (pilha->prox == NULL) {
+        return 0;
     }
-    
-    return x;
+    cel *remover = pilha->prox;
+    pilha->prox = remover->prox;
+    free(remover);
+    return 1;
 }
 
-int main(void){
-	
-	int n;
-	
-	while(scanf("%d" , &n) == 1 && n != 0){
-		Carta *es , *et;
-		es = et = NULL;
-		for(int i = 1; i<=n; i++){
-			inserir(i , &es , &et);
-		}
-		
-		int descartadas[n];
-		int contador_d = 0;
-		
-		while(es != et){
-			descartadas[contador_d] = remover(&es , &et);
-			
-			int topo = remover(&es , &et);
-			inserir(topo , &es , &et);
-			contador_d++;
-		}
-		
-		printf("Discarded cards:");
-		
-	    for (int i = 0; i < contador_d; i++) {
-	        if (i == 0) {
-	            printf(" %d", descartadas[i]);
-	        } else {
-	            printf(", %d" , descartadas[i]);
-	        }
-	    }
-	    
-	    printf("\n");
-		
-		if (es != NULL) {
-	            printf("Remaining card: %d\n", es->numero);
-	            remover(&es, &et); 
-	    }
-		
-	} 
-	
-	
+void limparPilha(cel *pilha) {
+    while (pilha->prox != NULL) {
+        desempilhar(pilha);
+    }
+}
+
+int main(void) {
+    char expressao[1005];
+    cel *pilha = (cel *) malloc(sizeof(cel));
+    if (pilha == NULL) return 1;
+    pilha->prox = NULL;
+
+    while (scanf(" %1004[^\r\n]", expressao) == 1) {
+        limparPilha(pilha);
+        int correto = 1;
+
+        for (int i = 0; expressao[i] != '\0'; i++) {
+            if (expressao[i] == '(') {
+                empilhar('(', pilha);
+            } else if (expressao[i] == ')') {
+                if (!desempilhar(pilha)) {
+                    correto = 0;
+                    break;
+                }
+            }
+        }
+
+        if (correto && pilha->prox == NULL) {
+            printf("correct\n");
+        } else {
+            printf("incorrect\n");
+        }
+    }
+
+    limparPilha(pilha);
+    free(pilha);
+    return 0;
 }
